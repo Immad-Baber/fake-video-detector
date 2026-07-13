@@ -1,0 +1,8 @@
+__pycache__/
+*.pth
+*.mp4
+*.avi
+training_data/
+processed_faces/
+results/
+temp_*

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthLens — Deepfake Forensic Engine</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Chart.js for Timeline -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb red"></div>
+        <div class="glow-orb cyan"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <span class="icon">🔍</span>
+            <h1>TRUTH<span class="accent">LENS</span></h1>
+        </div>
+        <p class="subtitle">Temporal Localization & Deepfake Forensics Engine</p>
+    </header>
+
+    <main class="container">
+        <!-- Upload Section -->
+        <section id="upload-section" class="glass-panel">
+            <div id="drop-zone" class="drop-zone">
+                <input type="file" id="video-upload" accept="video/mp4,video/x-m4v,video/*" hidden>
+                <div class="upload-content">
+                    <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                    <h2>Upload Video Evidence</h2>
+                    <p>Drag and drop or click to select a file (MP4 format)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Processing State -->
+        <section id="processing-section" class="glass-panel hidden">
+            <div class="scanner-container">
+                <div class="scanner-line"></div>
+                <h3 class="glitch" data-text="ANALYZING FRAMES...">ANALYZING FRAMES...</h3>
+                <p>Extracting faces and scoring via EfficientNet-B4</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="hidden">
+            <div id="overall-verdict" class="verdict-banner"></div>
+            <div class="results-grid">
+                <!-- Chart Panel -->
+                <div class="glass-panel chart-panel">
+                    <h3>Frame-Level Manipulation Timeline</h3>
+                    <div class="chart-container">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Segments Panel -->
+                <div class="glass-panel summary-panel">
+                    <h3>Detection Summary</h3>
+                    <div id="summary-content">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button id="reset-btn" class="reset-button">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Analyze Another Video
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+torch
+torchvision
+opencv-python
+facenet-pytorch
+timm
+matplotlib
+pillow
+fastapi
+uvicorn
+python-multipart
